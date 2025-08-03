@@ -1,0 +1,11 @@
+<h1>Posts Feed</h1>
+<% posts.forEach(post => { %>
+    <div class="post">
+        <h3><%= post.author.username %></h3>
+        <p><%= post.content %></p>
+        <small>Likes: <%= post.likes.length %></small>
+        <form action="/posts/like/<%= post._id %>" method="POST">
+            <button type="submit">Like</button>
+        </form>
+    </div>
+<% }) %>
